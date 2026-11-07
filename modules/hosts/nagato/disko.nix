@@ -9,7 +9,7 @@
       disko.devices = {
         disk = {
           vda = {
-            device = "/dev/mmcblk0";
+            device = "/dev/mmcblk1";
             type = "disk";
             content = {
               type = "gpt";
@@ -29,12 +29,19 @@
                     type = "btrfs";
                     extraArgs = [ "-f" ];
                     subvolumes = {
-                      "/rootfs" = {
+                      "/root" = {
                         mountpoint = "/";
+                        mountOptions = [
+                          "compress=zstd"
+                          "noatime"
+                        ];
                       };
                       "/home" = {
-                        mountOptions = [ "compress=zstd" ];
                         mountpoint = "/home";
+                        mountOptions = [
+                          "compress=zstd"
+                          "noatime"
+                        ];
                       };
                       "/nix" = {
                         mountOptions = [
