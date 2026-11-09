@@ -39,6 +39,56 @@
       "fsr"
     ];
 
+    # intel_pstate's performance governor pins every core at max turbo; powersave still boosts
+    # on demand under HWP, and EPP only takes effect with powersave
+    services.tlp.settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = lib.mkForce "powersave";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+    };
+
+    # throttled's stock config lets this 15W chip draw 44W sustained on AC and run to 95C;
+    # cap it at 25W and 85C. The file replaces the stock one, so every section is required.
+    services.throttled.extraConfig = ''
+      [GENERAL]
+      Enabled: True
+      Sysfs_Power_Path: /sys/class/power_supply/AC*/online
+      Autoreload: True
+
+      [BATTERY]
+      Update_Rate_s: 30
+      PL1_Tdp_W: 29
+      PL1_Duration_s: 28
+      PL2_Tdp_W: 44
+      PL2_Duration_S: 0.002
+      Trip_Temp_C: 85
+      cTDP: 0
+      Disable_BDPROCHOT: False
+
+      [AC]
+      Update_Rate_s: 5
+      PL1_Tdp_W: 25
+      PL1_Duration_s: 28
+      PL2_Tdp_W: 35
+      PL2_Duration_S: 0.002
+      Trip_Temp_C: 85
+      cTDP: 0
+      Disable_BDPROCHOT: False
+
+      [UNDERVOLT.BATTERY]
+      CORE: 0
+      GPU: 0
+      CACHE: 0
+      UNCORE: 0
+      ANALOGIO: 0
+
+      [UNDERVOLT.AC]
+      CORE: 0
+      GPU: 0
+      CACHE: 0
+      UNCORE: 0
+      ANALOGIO: 0
+    '';
+
     services.fingerprint06cb009a = {
       enable = true;
       backend = "python-validity";
