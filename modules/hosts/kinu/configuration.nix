@@ -13,6 +13,7 @@
   };
   flake.nixosModules.kinu =
     {
+      lib,
       pkgs,
       modulesPath,
       ...
@@ -35,6 +36,8 @@
         vim
       ];
       programs.nano.enable = false;
+      # nix-index-database publishes no i686 index
+      programs.nix-index-database.comma.enable = lib.mkForce false;
 
     };
 }
