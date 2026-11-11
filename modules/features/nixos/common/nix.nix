@@ -1,6 +1,5 @@
 {
   inputs,
-  lib,
   self,
   ...
 }:
@@ -22,9 +21,8 @@
         #nix-output-monitor
       ];
 
-      nix.registry = lib.mapAttrs (_: value: {
-        flake = value;
-      }) inputs;
+      # Only nixpkgs: each registry entry puts that input's source in the closure
+      nix.registry.nixpkgs.flake = inputs.nixpkgs;
 
       nix = {
         package = pkgs.lixPackageSets.latest.lix;
@@ -86,6 +84,8 @@
       #};
 
       programs.nix-index-database.comma.enable = true;
+      # comma bundles its own small index; the full nix-index database adds ~100M
+      programs.nix-index.enable = false;
 
       environment.sessionVariables = {
         NIX_SSHOPS = "-tt";
