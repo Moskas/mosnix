@@ -19,8 +19,7 @@
     }:
     {
       imports = with self.nixosModules; [
-        commonServer
-        terminal
+        server
         sops
         kojin
       ];

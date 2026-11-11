@@ -10,7 +10,7 @@
     { pkgs, ... }:
     {
       imports = [
-        self.nixosModules.terminal
+        self.nixosModules.server
       ];
 
       networking.hostName = "nagato";

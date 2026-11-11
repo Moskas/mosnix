@@ -60,7 +60,8 @@ modules/
     mosnix.nix            # moskasOptions: the moskas.* settings knobs (theme, fonts, bar position)
     hm.nix                # moskasHomeManager nixosModule (wires home-manager for moskas)
     profiles/
-      terminal.nix        # `terminal` aggregate (nixosModule + homeModule): base CLI feature set
+      server.nix          # `base` homeModule (shell essentials) + `server` nixosModule (headless hosts)
+      terminal.nix        # `terminal` aggregate (nixosModule + homeModule): base + personal CLI apps
       graphical.nix       # `graphical` aggregate: terminal + niri/ly + GUI feature set
       lightweight.nix     # `lightweight` aggregate: terminal + sway/ly + light GUI set (no GL 3 needed)
     home/                 # individual home-manager program modules (each exported as homeModule)
@@ -82,7 +83,9 @@ modules/
 
 | Host | Role | Notes |
 |------|------|-------|
-| nagato | server | `terminal`, stylix |
+| nagato | server | `server` |
+| laffey | server | `server`, self-hosted services, nvidia |
+| kasumi | server | `server`, kojin |
 | kashino | desktop | `graphical`, Japanese keyboard layout |
 | kinu | — | imports neither `terminal` nor `graphical` |
 | shimakaze | WSL | `terminal` |
@@ -96,7 +99,8 @@ modules/
 - `caches` — binary caches (nix-community, moskas, noctalia, nixos-cuda); shared by `common` and the installer ISO so installs substitute what hosts would
 - `moskasHomeManager` — wires home-manager for user `moskas`: overlays, `moskasOptions` on both sides, and mirrors the NixOS `moskas.*` settings into home-manager
 - `moskasOptions` — the `moskas.*` settings knobs (colorscheme, fonts, `desktop.bar.position`, `obs.cuda`); shared by NixOS and home-manager
-- `terminal` / `graphical` / `lightweight` — feature aggregates, exported as both a nixosModule and a homeModule of the same name. The nixosModule wires home-manager and imports the matching homeModule; `graphical` also enables niri + ly; `lightweight` enables sway + ly with waybar and foot for hosts whose GPU cannot run niri, noctalia or kitty. Hosts import exactly one, then add extra features with plain imports (e.g. `home-manager.users.moskas.imports = [ self.homeModules.obs ];`). To add a feature to every host, add it to the aggregate's import list.
+- `server` — headless aggregate: `common` + `commonServer` (no docs) + home-manager with only the `base` homeModule (shell essentials, no mail/chat/feeds/AI tools).
+- `terminal` / `graphical` / `lightweight` — feature aggregates, exported as both a nixosModule and a homeModule of the same name; the `terminal` homeModule is `base` plus personal CLI apps. The nixosModule wires home-manager and imports the matching homeModule; `graphical` also enables niri + ly; `lightweight` enables sway + ly with waybar and foot for hosts whose GPU cannot run niri, noctalia or kitty. Hosts import exactly one, then add extra features with plain imports (e.g. `home-manager.users.moskas.imports = [ self.homeModules.obs ];`). To add a feature to every host, add it to the aggregate's import list.
 - `stylixConfig` — theming via stylix/base16; reads `moskas.colorscheme` (default: `gruvbox-dark-medium`)
 
 ### Adding a New Host

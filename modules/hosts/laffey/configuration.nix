@@ -26,7 +26,7 @@
           harmonia
           immich
           jellyfin
-          terminal
+          server
           n8n
           nvidia
           samba

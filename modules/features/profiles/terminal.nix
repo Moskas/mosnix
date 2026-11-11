@@ -1,33 +1,20 @@
 { self, ... }:
 {
-  # Base feature set for every host. Add a feature by importing its module
-  # here; hosts that want something extra import it directly.
+  # `base` plus the personal CLI apps for hosts used interactively. Add a feature
+  # by importing its module here (or in `base` to include servers); hosts that
+  # want something extra import it directly.
   flake.homeModules.terminal = {
     # Stable key so `graphical` (which imports this) and a NixOS host that
     # also pulls `terminal` in don't apply the feature modules twice.
     key = "moskas/terminal";
 
     imports = with self.homeModules; [
-      moskasOptions
-      atuin
-      bat
-      btop
+      base
       claude
       concord
-      direnv
-      diskwatch
       email
-      eza
-      git
-      jj
       nyaa
-      ranger
-      starship
       shinbun
-      terminal-utils
-      tmux
-      zoxide
-      zsh
     ];
   };
 
