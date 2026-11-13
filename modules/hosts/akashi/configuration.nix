@@ -12,6 +12,7 @@
       imports = [
         self.nixosModules.commonWorkstation
         self.nixosModules.laptop
+        self.nixosModules.tp-smapi
         self.nixosModules.vm-test
         self.nixosModules.lightweight
         self.nixosModules.niri
