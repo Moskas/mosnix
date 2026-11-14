@@ -14,6 +14,7 @@
       self.nixosModules.graphical
       self.nixosModules.nvidia
       self.nixosModules.rgb
+      self.nixosModules.secureboot
       self.nixosModules.stylixConfig
       self.nixosModules.sunshine
       self.nixosModules.vm-test
@@ -24,14 +25,7 @@
     { config, pkgs, ... }:
     {
       boot = {
-        loader = {
-          systemd-boot = {
-            enable = true;
-            edk2-uefi-shell.enable = true;
-            windows."11".efiDeviceHandle = "HD1b";
-            configurationLimit = 20;
-          };
-        };
+        lanzaboote.configurationLimit = 20;
         # zenpower replaces k10temp and adds per-core voltage and package power readings
         extraModulePackages = [ config.boot.kernelPackages.zenpower ];
         # nct6775 exposes the board's fan and pump RPM through ASUS WMI but isn't autoloaded
@@ -40,6 +34,24 @@
           "nct6775"
         ];
         blacklistedKernelModules = [ "k10temp" ];
+      };
+
+      # Windows lives on another drive. systemd-boot only finds bootmgfw.efi on its own ESP, and
+      # the EFI shell chainload it used before is unsigned, so mirror the Microsoft-signed boot
+      # manager onto the NixOS ESP; it reads the copied BCD and boots Windows by partition GUID.
+      # Syncing every boot picks up boot manager updates Windows makes to its own ESP.
+      systemd.services.sync-windows-bootmgr = {
+        description = "Mirror Windows Boot Manager onto the NixOS ESP";
+        wantedBy = [ "multi-user.target" ];
+        unitConfig.RequiresMountsFor = [
+          "/boot"
+          "/boot-windows"
+        ];
+        serviceConfig.Type = "oneshot";
+        script = ''
+          ${pkgs.rsync}/bin/rsync -rt --delete --modify-window=1 \
+            /boot-windows/EFI/Microsoft/ /boot/EFI/Microsoft/
+        '';
       };
 
       environment.systemPackages = [ pkgs.lm_sensors ];
