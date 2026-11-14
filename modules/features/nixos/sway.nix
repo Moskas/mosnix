@@ -1,16 +1,23 @@
 {
-  flake.nixosModules.sway = {
-    config = {
-      programs.sway = {
-        enable = true;
-        wrapperFeatures.gtk = true;
-        # foot, swayidle, swaylock etc. come from home-manager
-        extraPackages = [ ];
+  flake.nixosModules.sway =
+    { pkgs, ... }:
+    {
+      config = {
+        programs.sway = {
+          enable = true;
+          wrapperFeatures.gtk = true;
+          # foot, swayidle, swaylock etc. come from home-manager
+          extraPackages = [ ];
+        };
+        security.polkit.enable = true;
+        xdg.portal = {
+          wlr.enable = true;
+          # File picker: ranger in a terminal, configured by the home module
+          extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+          config.sway."org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
+        };
       };
-      security.polkit.enable = true;
-      xdg.portal.wlr.enable = true;
     };
-  };
 
   flake.homeModules.sway =
     { pkgs, lib, ... }:
@@ -39,6 +46,13 @@
           slurp
           playerctl
         ];
+
+        xdg.configFile."xdg-desktop-portal-termfilechooser/sway".text = ''
+          [filechooser]
+          cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh
+          default_dir=$HOME
+          env=TERMCMD=foot --app-id termfilechooser
+        '';
 
         wayland.windowManager.sway = {
           enable = true;
@@ -70,6 +84,10 @@
               {
                 criteria.app_id = "^scratch-";
                 command = "floating enable, resize set 60 ppt 60 ppt, move scratchpad";
+              }
+              {
+                criteria.app_id = "^termfilechooser$";
+                command = "floating enable, resize set 60 ppt 60 ppt, move position center";
               }
             ];
 

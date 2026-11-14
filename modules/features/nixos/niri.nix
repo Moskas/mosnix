@@ -1,12 +1,23 @@
 { inputs, ... }:
 {
-  flake.nixosModules.niri = {
-    config = {
-      programs.niri = {
-        enable = true;
+  flake.nixosModules.niri =
+    { pkgs, lib, ... }:
+    {
+      config = {
+        programs.niri = {
+          enable = true;
+          # Nautilus would claim org.freedesktop.FileManager1, so "open folder" goes to
+          # the inode/directory handler (ranger) instead
+          useNautilus = false;
+        };
+        # File picker: ranger in a terminal, configured by the home module. Forced over the
+        # "gtk" the upstream niri module picks when useNautilus is off.
+        xdg.portal = {
+          extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+          config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce "termfilechooser";
+        };
       };
     };
-  };
 
   flake.homeModules.niri =
     { pkgs, config, ... }:
@@ -23,6 +34,13 @@
           inputs.niri-scratchpad.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
         services.playerctld.enable = true;
+
+        xdg.configFile."xdg-desktop-portal-termfilechooser/niri".text = ''
+          [filechooser]
+          cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh
+          default_dir=$HOME
+          env=TERMCMD=kitty --class termfilechooser
+        '';
 
         wayland.windowManager.niri = {
           enable = true;
@@ -157,6 +175,16 @@
                 window-rule._children = [
                   { match._props.app-id = "vesktop"; }
                   { open-maximized = true; }
+                ];
+              }
+
+              # Portal file picker (ranger)
+              {
+                window-rule._children = [
+                  { match._props.app-id = "^termfilechooser$"; }
+                  { open-floating = true; }
+                  { default-column-width.proportion = 0.6; }
+                  { default-window-height.proportion = 0.6; }
                 ];
               }
 
