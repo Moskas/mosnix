@@ -34,6 +34,7 @@
       terminal
       niri
       ly
+      keyboards
     ];
 
     home-manager.users.moskas.imports = [ self.homeModules.graphical ];
