@@ -359,7 +359,7 @@
             ];
           }
           {
-            link = "https://morss.it/https://planet.emacslife.com/atom.xml";
+            link = "https://planet.emacslife.com/atom.xml";
             tags = [
               "Tech"
               "Emacs"

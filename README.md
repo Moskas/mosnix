@@ -61,10 +61,10 @@ modules/
 
 ```sh
 nix develop                                # devshell with nixfmt, deadnix, statix, sops, disko
-nh os switch . -- --flake ".#<hostname>"   # switch the local host
+nh os switch                               # switch the local host
 deploy <hostname>                          # switch a remote host over SSH
 vm <hostname>                              # build and run a test VM
-nixfmt $(git ls-files '*.nix')             # format
+nix fmt                                    # format using flake formatter
 ```
 
 ## Installing on a new host
@@ -107,8 +107,6 @@ flake evaluates:
   flake.nixosModules.<hostname> = { };
 }
 ```
-
-Commit or at least `git add` the new files; flakes only see tracked files.
 
 ### 2. Build the installer ISO
 
