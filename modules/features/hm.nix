@@ -51,6 +51,8 @@
         };
         useGlobalPkgs = true;
         useUserPackages = true;
+        # Move an unmanaged file in the way to *.bak instead of failing the whole activation
+        backupFileExtension = "bak";
         extraSpecialArgs = { inherit inputs; };
       };
     };

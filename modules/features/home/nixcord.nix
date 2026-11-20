@@ -15,6 +15,13 @@
     {
       imports = [ inputs.nixcord.homeModules.nixcord ];
       stylix.targets.nixcord.enable = false;
+
+      # Vesktop and Vencord replace these symlinks with regular files whenever they save,
+      # which would otherwise stop the next home-manager activation. Overwrite them instead.
+      home.file = {
+        "${config.programs.nixcord.vesktop.configDir}/settings.json".force = true;
+        "${config.programs.nixcord.vesktop.configDir}/settings/settings.json".force = true;
+      };
       programs.nixcord = {
         enable = true;
         discord.enable = false;
