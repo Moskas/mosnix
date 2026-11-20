@@ -15,6 +15,7 @@
       email
       nyaa
       shinbun
+      tansu
     ];
   };
 

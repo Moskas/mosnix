@@ -62,6 +62,10 @@
     yotei = {
       url = "github:Moskas/yotei";
     };
+    tansu = {
+      url = "github:Moskas/tansu";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     llm-agents.url = "github:numtide/llm-agents.nix";
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
