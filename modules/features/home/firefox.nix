@@ -562,7 +562,7 @@
             '';
 
             settings = {
-              # Use the portal file picker (ranger via termfilechooser), not the GTK dialog
+              # Use the portal file picker (tansu via termfilechooser), not the GTK dialog
               "widget.use-xdg-desktop-portal.file-picker" = 1;
               "browser.uiCustomization.state" = builtins.toJSON toolbarState;
 

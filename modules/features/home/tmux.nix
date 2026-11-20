@@ -134,7 +134,7 @@
               extraConfig = ''
                 set -g @resurrect-dir '${resurrectDir}'
                 set -g @resurrect-capture-pane-contents 'on'
-                set -g @resurrect-processes '"~emacsclient" btop lf ranger rmpc'
+                set -g @resurrect-processes '"~emacsclient" btop lf tansu rmpc'
                 set -g @resurrect-hook-post-save-layout '${resurrectStripPaths}'
               '';
             }

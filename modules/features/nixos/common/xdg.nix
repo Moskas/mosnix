@@ -1,5 +1,5 @@
 let
-  fileManager = "ranger.desktop";
+  fileManager = "tansu.desktop";
   imageViewer = "nsxiv.desktop";
   mediaPlayer = "mpv.desktop";
   webBrowser = "firefox.desktop";

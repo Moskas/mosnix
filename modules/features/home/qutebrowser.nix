@@ -100,9 +100,9 @@
         extraConfig = ''
           config.unbind('d')
           c.fileselect.handler = "external"
-          c.fileselect.folder.command = ['kitty', '--class', 'ranger,ranger', '-e', 'ranger', '--choosefile', '{}']
-          c.fileselect.single_file.command = ['kitty', '--class', 'ranger,ranger', '-e', 'ranger', '--choosefile', '{}']
-          c.fileselect.multiple_files.command = ['kitty', '--class', 'ranger,ranger', '-e', 'ranger', '--choosefile', '{}']
+          c.fileselect.folder.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
+          c.fileselect.single_file.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
+          c.fileselect.multiple_files.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
         '';
       };
     };

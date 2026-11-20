@@ -6,7 +6,7 @@
         enable = true;
         shellAliases = {
           e = "$EDITOR"; # e = edit
-          b = "ranger"; # b = browse
+          b = "tansu"; # b = browse
           cat = "bat --decorations=never --paging=never --theme=ansi";
           ccat = "bat --decorations=never --paging=never --color=never";
           tx = "tmux new -As0";

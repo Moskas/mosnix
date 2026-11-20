@@ -12,7 +12,7 @@
         security.polkit.enable = true;
         xdg.portal = {
           wlr.enable = true;
-          # File picker: ranger in a terminal, configured by the home module
+          # File picker: tansu in a terminal, configured by the home module
           extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
           config.sway."org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
         };
@@ -20,7 +20,12 @@
     };
 
   flake.homeModules.sway =
-    { pkgs, lib, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
     let
       mod = "Mod4";
       # Show the scratchpad window, or spawn it and show it on first use
@@ -49,7 +54,7 @@
 
         xdg.configFile."xdg-desktop-portal-termfilechooser/sway".text = ''
           [filechooser]
-          cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh
+          cmd=${config.xdg.configHome}/xdg-desktop-portal-termfilechooser/tansu-wrapper.sh
           default_dir=$HOME
           env=TERMCMD=foot --app-id termfilechooser
         '';
@@ -100,7 +105,7 @@
 
               "${mod}+grave" = scratchpad "scratch-term" "foot --app-id scratch-term";
               "${mod}+Shift+m" = scratchpad "scratch-music" "foot --app-id scratch-music rmpc";
-              "${mod}+Mod1+r" = scratchpad "scratch-ranger" "foot --app-id scratch-ranger ranger";
+              "${mod}+Mod1+r" = scratchpad "scratch-tansu" "foot --app-id scratch-tansu tansu";
 
               "${mod}+h" = "focus left";
               "${mod}+j" = "focus down";

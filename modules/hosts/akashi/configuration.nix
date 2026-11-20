@@ -40,9 +40,8 @@
           ytdl-format = "bv*[height<=480]+ba/b[height<=480]";
         };
 
-        # ranger defaults assume kitty
-        programs.ranger.settings.preview_images_method = lib.mkForce "sixel";
-        xdg.desktopEntries.ranger.exec = lib.mkForce "foot --app-id ranger ranger %F";
+        # The tansu desktop entry assumes kitty
+        xdg.desktopEntries.tansu.exec = lib.mkForce "foot --app-id tansu tansu %f";
 
         wayland.windowManager.sway.config.input."type:keyboard" = {
           xkb_layout = "jp";

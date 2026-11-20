@@ -7,10 +7,10 @@
         programs.niri = {
           enable = true;
           # Nautilus would claim org.freedesktop.FileManager1, so "open folder" goes to
-          # the inode/directory handler (ranger) instead
+          # the inode/directory handler (tansu) instead
           useNautilus = false;
         };
-        # File picker: ranger in a terminal, configured by the home module. Forced over the
+        # File picker: tansu in a terminal, configured by the home module. Forced over the
         # "gtk" the upstream niri module picks when useNautilus is off.
         xdg.portal = {
           extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
@@ -37,7 +37,7 @@
 
         xdg.configFile."xdg-desktop-portal-termfilechooser/niri".text = ''
           [filechooser]
-          cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh
+          cmd=${config.xdg.configHome}/xdg-desktop-portal-termfilechooser/tansu-wrapper.sh
           default_dir=$HOME
           env=TERMCMD=kitty --class termfilechooser
         '';
@@ -178,7 +178,7 @@
                 ];
               }
 
-              # Portal file picker (ranger)
+              # Portal file picker (tansu)
               {
                 window-rule._children = [
                   { match._props.app-id = "^termfilechooser$"; }
@@ -251,10 +251,10 @@
                   "niri-scratchpad"
                   "target"
                   "--spawn"
-                  "kitty --class scratch-ranger -e ranger"
+                  "kitty --class scratch-tansu -e tansu"
                   "--as-float"
                   "appid"
-                  "scratch-ranger"
+                  "scratch-tansu"
                 ];
               };
 
