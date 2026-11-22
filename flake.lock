@@ -1918,11 +1918,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795196747,
-        "narHash": "sha256-Jce2b6pmsL01jOhUM7FpM2XU8JDoVXf2S7FqRGfxm/A=",
+        "lastModified": 1795308863,
+        "narHash": "sha256-T8DoITFuvB0wPjJSTKpMzPYfiSqebRiDn5mjUY+GPNA=",
         "owner": "Moskas",
         "repo": "tansu",
-        "rev": "b4d0316a87b474556fc5e513279d7212dda0af11",
+        "rev": "e6a3b1b23f6c8631055275e65f05394c5f5d81a1",
         "type": "github"
       },
       "original": {
