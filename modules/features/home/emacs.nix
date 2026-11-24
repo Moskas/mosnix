@@ -100,6 +100,17 @@
             ]
             ++ lib.optional useBase16 base16Theme;
           };
+          # depp.brause.cc serves an expired TLS certificate; fetch the same commit from emacsmirror
+          emacsPackageOverrides = _: esuper: {
+            nov = esuper.nov.overrideAttrs {
+              src = pkgs.fetchFromGitHub {
+                owner = "emacsmirror";
+                repo = "nov";
+                rev = "874daf5e4791a6d4f47741422c80e2736e907351";
+                hash = "sha256-Sgo1YubKxQ4KONBOa98Ls2yAjmzXmuMOW2R7Tssycb8=";
+              };
+            };
+          };
           extraPackages =
             epkgs:
             [
