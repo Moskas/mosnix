@@ -14,7 +14,7 @@
     ];
   };
   flake.nixosModules.laffey =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
       imports =
         (with self.nixosModules; [
@@ -82,8 +82,11 @@
         package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.legacy_580;
       };
 
-      # First installed on 22.11; stateful defaults (postgresql 14 data dir
-      # for immich, etc.) depend on it. Do not bump.
+      # Pinned explicitly: the stateVersion fallback (14) is gone from nixpkgs. The cluster was
+      # migrated from 14 with pg_upgrade; a major bump needs the same procedure again.
+      services.postgresql.package = pkgs.postgresql_17;
+
+      # First installed on 22.11; stateful defaults depend on it. Do not bump.
       system.stateVersion = lib.mkForce "22.11";
     };
 }
