@@ -4,6 +4,8 @@
     {
       pkgs,
       config,
+      lib,
+      options,
       ...
     }:
     let
@@ -13,6 +15,12 @@
       imports = [ self.nixosModules.moskasOptions ];
 
       config = {
+        # home-manager dropped programs.wayprompt but stylix's target still defines it, which
+        # trips the removed-option assertion. Drop once stylix removes the target.
+        home-manager = lib.optionalAttrs (options ? home-manager) {
+          sharedModules = [ { stylix.targets.wayprompt.enable = false; } ];
+        };
+
         stylix = {
           enable = true;
           autoEnable = true;
