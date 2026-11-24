@@ -639,6 +639,15 @@
               # Performance
               "network.http.throttle.version" = 1; # Stops youtube/twitch from downgrading quality and stopping playback while it does it
 
+              # Tab unloading. Off by default on Linux; when enabled, Firefox
+              # unloads least-recently-used tabs (skipping pinned, playing, etc.)
+              # once MemAvailable drops below threshold_percent of MemTotal
+              # (default 5%). Raised so unloading starts before swap/OOM pressure.
+              "browser.tabs.unloadOnLowMemory" = true;
+              "browser.low_commit_space_threshold_percent" = 30;
+              # Tabs idle at least this long are eligible (default 10 min)
+              "browser.tabs.min_inactive_duration_before_unload" = 300000;
+
               # Webgl
               "webgl.force-enabled" = true;
             };
