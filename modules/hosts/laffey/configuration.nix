@@ -57,6 +57,10 @@
 
       networking.hostName = "laffey";
 
+      # Headless: no GTK apps to theme, so skip the GTK config and icon theme stylix would add
+      stylix.icons.enable = lib.mkForce false;
+      home-manager.users.moskas.stylix.targets.gtk.enable = false;
+
       # Builds (local, --build-host and CI) share the box with the services, so they get
       # at most half the cores, low CPU/IO priority and a memory cap: a runaway build is
       # throttled and then OOM-killed inside the daemon's cgroup instead of taking immich down
