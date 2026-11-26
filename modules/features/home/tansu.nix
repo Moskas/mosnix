@@ -18,6 +18,39 @@
           --replace-fail 'cmd="ranger"' 'cmd="${lib.getExe config.programs.tansu.package}"'
         chmod +x $out
       '';
+      # Copies music to or from laffey, mapping ~/Music/<rel> to laffey:/media/music/<rel>.
+      # Never deletes: files missing on one side are left alone on the other.
+      musicSync = pkgs.writeShellApplication {
+        name = "tansu-music-sync";
+        runtimeInputs = [
+          pkgs.rsync
+          pkgs.openssh
+        ];
+        text = ''
+          music="$HOME/Music"
+          remote="laffey:/media/music"
+          rsync=(rsync -ah --mkpath --info=progress2)
+
+          case "$TANSU_DIR/" in
+            "$music"/*) rel="''${TANSU_DIR#"$music"}" ;;
+            *) rel="" ;;
+          esac
+
+          case "$1" in
+            push)
+              mapfile -t paths <<< "$TANSU_SELECTION"
+              "''${rsync[@]}" -- "''${paths[@]}" "$remote$rel/"
+              ;;
+            pull)
+              if [ -z "$rel" ] && [ "$TANSU_DIR" != "$music" ]; then
+                echo "pull only works inside $music" >&2
+                exit 1
+              fi
+              "''${rsync[@]}" -- "$remote$rel/" "$TANSU_DIR/"
+              ;;
+          esac
+        '';
+      };
     in
     {
       imports = [ inputs.tansu.homeManagerModules.default ];
@@ -62,6 +95,14 @@
                   ''shell -s noctalia msg wallpaper-set "$TANSU_SELECTED" && ''
                   + ''${lib.getExe' pkgs.libnotify "notify-send"} -i "$TANSU_SELECTED" 'Wallpaper set' %f'';
                 description = "Set the selection as the noctalia wallpaper";
+              };
+              music_push = {
+                run = "shell -b ${lib.getExe musicSync} push";
+                description = "Copy the selection to the same place under laffey:/media/music";
+              };
+              music_pull = {
+                run = "shell -b ${lib.getExe musicSync} pull";
+                description = "Copy this directory's counterpart on laffey into it";
               };
             };
 
