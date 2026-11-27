@@ -363,7 +363,6 @@
             tags = [
               "Tech"
               "Emacs"
-              "Blog"
             ];
           }
           {
@@ -642,10 +641,6 @@
               "Tech"
               "Privacy"
             ];
-          }
-          {
-            link = "https://morss.it/https://www.theregister.com/headlines.atom";
-            tags = [ "Tech" ];
           }
           {
             link = "https://rachelbythebay.com/w/atom.xml";
