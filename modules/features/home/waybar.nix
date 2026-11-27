@@ -144,7 +144,7 @@
               "custom/nix" = {
                 format = "";
                 on-click = "fuzzel";
-                on-click-right = "foot";
+                on-click-right = "footclient";
                 tooltip-format = "Left: launcher\nRight: terminal";
               };
               tray = {

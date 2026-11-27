@@ -56,7 +56,7 @@
           [filechooser]
           cmd=${config.xdg.configHome}/xdg-desktop-portal-termfilechooser/tansu-wrapper.sh
           default_dir=$HOME
-          env=TERMCMD=foot --app-id termfilechooser
+          env=TERMCMD=footclient --app-id termfilechooser
         '';
 
         wayland.windowManager.sway = {
@@ -65,7 +65,7 @@
           package = null;
           config = {
             modifier = mod;
-            terminal = "foot";
+            terminal = "footclient";
             menu = "fuzzel";
             bars = [ ];
             gaps.inner = 4;
@@ -97,15 +97,15 @@
             ];
 
             keybindings = {
-              "${mod}+Return" = "exec foot";
-              "${mod}+t" = "exec foot";
+              "${mod}+Return" = "exec footclient";
+              "${mod}+t" = "exec footclient";
               "${mod}+d" = "exec fuzzel";
               "${mod}+q" = "kill";
               "Mod4+Mod1+l" = "exec swaylock -f";
 
-              "${mod}+grave" = scratchpad "scratch-term" "foot --app-id scratch-term";
-              "${mod}+Shift+m" = scratchpad "scratch-music" "foot --app-id scratch-music rmpc";
-              "${mod}+Mod1+r" = scratchpad "scratch-tansu" "foot --app-id scratch-tansu tansu";
+              "${mod}+grave" = scratchpad "scratch-term" "footclient --app-id scratch-term";
+              "${mod}+Shift+m" = scratchpad "scratch-music" "footclient --app-id scratch-music rmpc";
+              "${mod}+Mod1+r" = scratchpad "scratch-tansu" "footclient --app-id scratch-tansu tansu";
 
               "${mod}+h" = "focus left";
               "${mod}+j" = "focus down";

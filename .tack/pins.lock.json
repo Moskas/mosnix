@@ -147,9 +147,9 @@
     "type": "github",
     "owner": "Moskas",
     "repo": "shinbun",
-    "rev": "d4ca6ec0a233d2001c9250b6460cc716b9afeeb2",
-    "narHash": "sha256-7IwK7MAAUliWob+0njefonlM5ThorjEbvGLNXHcDauw=",
-    "lastModified": 1792145857
+    "rev": "39acd4ffab1f6985aa39eeb8c27b9e55d2df66ed",
+    "narHash": "sha256-eI9+zdH57OAImTQ++rbSvNykPAM3ye8rAEriwpEEv5Q=",
+    "lastModified": 1795727095
   },
   "sops-nix": {
     "type": "github",

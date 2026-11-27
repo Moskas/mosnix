@@ -11,8 +11,8 @@
       emacs
       qtColors
       firefox
+      foot
       fuzzel
-      kitty
       mpd
       mpv
       nixcord

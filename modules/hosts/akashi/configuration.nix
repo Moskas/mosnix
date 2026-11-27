@@ -40,9 +40,6 @@
           ytdl-format = "bv*[height<=480]+ba/b[height<=480]";
         };
 
-        # The tansu desktop entry assumes kitty
-        xdg.desktopEntries.tansu.exec = lib.mkForce "foot --app-id tansu tansu %f";
-
         wayland.windowManager.sway.config.input."type:keyboard" = {
           xkb_layout = "jp";
           xkb_options = "lv3:ralt_switch";

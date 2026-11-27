@@ -86,7 +86,7 @@
             ",p" = "spawn --userscript qute-bitwarden";
             ",u" = "adblock-update";
             ",l" = ''config-cycle spellcheck.languages ["en-GB"] ["en-US"] ["pl-PL"]'';
-            "wd" = "hint links spawn kitty -e ${pkgs.yt-dlp}/bin/yt-dlp {hint-url}"; # make it more terminal agnostic
+            "wd" = "hint links spawn footclient ${pkgs.yt-dlp}/bin/yt-dlp {hint-url}"; # make it more terminal agnostic
             "ww" = "hint links spawn --detach mpv {hint-url}";
             "ws" = "hint links spawn --detach ${pkgs.streamlink}/bin/streamlink {hint-url} best --player mpv";
             "q" = "tab-close";
@@ -100,9 +100,9 @@
         extraConfig = ''
           config.unbind('d')
           c.fileselect.handler = "external"
-          c.fileselect.folder.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
-          c.fileselect.single_file.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
-          c.fileselect.multiple_files.command = ['kitty', '--class', 'tansu,tansu', '-e', 'tansu', '--choosefile', '{}']
+          c.fileselect.folder.command = ['footclient', '--app-id', 'tansu', 'tansu', '--choosefile', '{}']
+          c.fileselect.single_file.command = ['footclient', '--app-id', 'tansu', 'tansu', '--choosefile', '{}']
+          c.fileselect.multiple_files.command = ['footclient', '--app-id', 'tansu', 'tansu', '--choosefile', '{}']
         '';
       };
     };

@@ -62,13 +62,13 @@
         # Referenced by the niri and sway portal configs
         xdg.configFile."xdg-desktop-portal-termfilechooser/tansu-wrapper.sh".source = chooserWrapper;
 
-        # So xdg-open on a directory opens tansu in kitty at that location
+        # So xdg-open on a directory opens tansu in foot at that location
         xdg.desktopEntries.tansu = {
           name = "tansu";
           genericName = "File Manager";
           comment = "Launches the tansu file manager";
           icon = "utilities-terminal";
-          exec = "kitty --class tansu -e tansu %f";
+          exec = "footclient --app-id tansu tansu %f";
           terminal = false;
           categories = [
             "ConsoleOnly"

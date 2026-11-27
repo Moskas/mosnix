@@ -39,7 +39,7 @@
           [filechooser]
           cmd=${config.xdg.configHome}/xdg-desktop-portal-termfilechooser/tansu-wrapper.sh
           default_dir=$HOME
-          env=TERMCMD=kitty --class termfilechooser
+          env=TERMCMD=footclient --app-id termfilechooser
         '';
 
         wayland.windowManager.niri = {
@@ -213,7 +213,7 @@
                   "niri-scratchpad"
                   "target"
                   "--spawn"
-                  "kitty --class scratch-term"
+                  "footclient --app-id scratch-term"
                   "--as-float"
                   "appid"
                   "scratch-term"
@@ -225,7 +225,7 @@
                   "niri-scratchpad"
                   "target"
                   "--spawn"
-                  "kitty --class scratch-music -e rmpc"
+                  "footclient --app-id scratch-music rmpc"
                   "--as-float"
                   "appid"
                   "scratch-music"
@@ -238,7 +238,7 @@
                   "niri-scratchpad"
                   "target"
                   "--spawn"
-                  "kitty --class scratch-concord -e concord"
+                  "footclient --app-id scratch-concord concord"
                   "--as-float"
                   "appid"
                   "scratch-concord"
@@ -251,7 +251,7 @@
                   "niri-scratchpad"
                   "target"
                   "--spawn"
-                  "kitty --class scratch-tansu -e tansu"
+                  "footclient --app-id scratch-tansu tansu"
                   "--as-float"
                   "appid"
                   "scratch-tansu"
@@ -261,12 +261,12 @@
               "Mod+Shift+Slash"."show-hotkey-overlay" = { };
 
               "Mod+Return" = {
-                _props.hotkey-overlay-title = "Open a Terminal: kitty";
-                spawn = [ "kitty" ];
+                _props.hotkey-overlay-title = "Open a Terminal: foot";
+                spawn = [ "footclient" ];
               };
               "Mod+T" = {
-                _props.hotkey-overlay-title = "Open a Terminal: kitty";
-                spawn = [ "kitty" ];
+                _props.hotkey-overlay-title = "Open a Terminal: foot";
+                spawn = [ "footclient" ];
               };
               # "Mod+D" = {
               #   _props.hotkey-overlay-title = "Run an Application: fuzzel";
