@@ -1,0 +1,164 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+nixpkgs = "nixpkgs"
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.devshell]
+url = "github:numtide/devshell"
+
+[inputs.devshell.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.disko.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.emacs-overlay]
+url = "github:nix-community/emacs-overlay"
+
+[inputs.emacs-overlay.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+exclude_follow = ["nixpkgs"]
+
+# Pins its own nixpkgs + fenix toolchain, so no follows
+[inputs.himalaya-tui]
+url = "github:pimalaya/himalaya-tui"
+exclude_follow = ["nixpkgs"]
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.kojin]
+url = "github:Moskas/kojin"
+
+[inputs.kojin.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.lanzaboote]
+url = "github:nix-community/lanzaboote/v1.1.0"
+exclude_follow = ["nixpkgs"]
+# follows = { nixpkgs = "nixpkgs" }
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+exclude_follow = ["nixpkgs"]
+
+[inputs.mospkgs]
+url = "github:Moskas/mospkgs"
+exclude_follow = ["nixpkgs"]
+
+[inputs.niri-scratchpad]
+url = "github:argosnothing/niri-scratchpad-rs"
+
+[inputs.niri-scratchpad.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-doom-emacs-unstraightened]
+url = "github:marienz/nix-doom-emacs-unstraightened"
+
+[inputs.nix-doom-emacs-unstraightened.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nix-index-database.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixcord]
+url = "github:FlameFlag/nixcord"
+
+[inputs.nixcord.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-hardware]
+url = "github:nixos/nixos-hardware"
+exclude_follow = ["nixpkgs"]
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia/cachix"
+exclude_follow = ["nixpkgs"]
+
+# Fork of https://github.com/Beastwick18/nyaa
+[inputs.nyaa]
+url = "github:Moskas/nyaa"
+
+[inputs.nyaa.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.shinbun]
+url = "github:Moskas/shinbun/cachix"
+exclude_follow = ["nixpkgs"]
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.sops-nix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.stylix]
+url = "github:nix-community/stylix"
+
+[inputs.stylix.follows]
+nixpkgs = "nixpkgs"
+
+# Thinkpad T480 fingerprint module for Noshiro
+[inputs.t480]
+url = "github:Moskas/nixos-06cb-009a-fingerprint-sensor"
+exclude_follow = ["nixpkgs"]
+
+[inputs.tansu]
+url = "github:Moskas/tansu"
+
+[inputs.tansu.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.tsnsrv]
+url = "github:boinkor-net/tsnsrv"
+
+[inputs.tsnsrv.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.wsl]
+url = "github:nix-community/NixOS-WSL/main"
+
+[inputs.wsl.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.yotei]
+url = "github:Moskas/yotei"
+exclude_follow = ["nixpkgs"]

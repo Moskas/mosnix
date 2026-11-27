@@ -3,7 +3,7 @@ name: Build hosts
 on:
   push:
     branches: [master]
-    paths: ["**.nix", flake.lock]
+    paths: ["**.nix", flake.lock, ".tack/**"]
   workflow_dispatch:
 
 jobs:

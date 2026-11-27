@@ -3,7 +3,7 @@ name: Build installer ISO
 on:
   push:
     branches: [master]
-    paths: [flake.lock]
+    paths: [flake.lock, ".tack/**"]
   workflow_dispatch:
 
 jobs:

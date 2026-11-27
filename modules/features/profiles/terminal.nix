@@ -22,6 +22,7 @@
     imports = [
       self.nixosModules.moskasHomeManager
       self.nixosModules.common
+      self.nixosModules.tack
     ];
 
     home-manager.users.moskas.imports = [ self.homeModules.terminal ];

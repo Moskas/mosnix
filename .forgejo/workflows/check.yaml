@@ -7,7 +7,7 @@ on:
     paths: ["**.nix"]
   # The ISO workflow only runs on master pushes, so PRs check lockfile changes here
   pull_request:
-    paths: ["**.nix", flake.lock]
+    paths: ["**.nix", flake.lock, ".tack/**"]
   workflow_call:
   workflow_dispatch:
 
