@@ -75,9 +75,9 @@
     "type": "github",
     "owner": "Moskas",
     "repo": "mospkgs",
-    "rev": "b0f6e3175f605b2477d9356c98060b2d6bdaadb5",
-    "narHash": "sha256-FwVjVEw1wBUhHUBMsdPmNKxqoMQ108WgWdrZgaMBm7o=",
-    "lastModified": 1794508285
+    "rev": "2e8e08e8c5b6f24bc539a31d326bf80a8f3e4a0b",
+    "narHash": "sha256-vBt+ogpep5Pukn6J1ACz7NgYlTlZxB3yR6vchB+1u8Q=",
+    "lastModified": 1795911229
   },
   "niri-scratchpad": {
     "type": "github",
