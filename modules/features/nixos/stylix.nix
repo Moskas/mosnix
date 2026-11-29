@@ -10,30 +10,53 @@
     }:
     let
       monoFont = config.moskas.fonts.mono;
+
+      unifontJp = "${pkgs.unifont}/share/fonts/opentype/unifont/unifont_jp.otf";
+
+      # Unifont-JP draws some East Asian "ambiguous width" symbols (★, ①) 16px wide, but
+      # terminals give them one 8px cell, so they overlap the next character. Drop every mapping
+      # whose glyph is wider than its cells (2 for wide/fullwidth, 1 otherwise) so those fall
+      # back to a font that fits.
+      unifontJpCell =
+        pkgs.runCommand "unifont-jp-cell-${pkgs.unifont.version}"
+          { nativeBuildInputs = [ (pkgs.python3.withPackages (p: [ p.fonttools ])) ]; }
+          ''
+            mkdir -p $out/share/fonts/opentype
+            python3 - ${unifontJp} $out/share/fonts/opentype/unifont_jp.otf <<'EOF'
+            import sys
+            import unicodedata
+            from fontTools.ttLib import TTFont
+            font = TTFont(sys.argv[1])
+            cell = font["head"].unitsPerEm // 2
+            hmtx = font["hmtx"]
+            def fits(c, g):
+                cells = 2 if unicodedata.east_asian_width(chr(c)) in ("W", "F") else 1
+                return hmtx[g][0] <= cell * cells
+            for table in font["cmap"].tables:
+                table.cmap = {c: g for c, g in table.cmap.items() if fits(c, g)}
+            font.save(sys.argv[2])
+            EOF
+          '';
     in
     {
       imports = [ self.nixosModules.moskasOptions ];
 
       config = {
-        # Terminus has no CJK glyphs; K14 is a 14px Japanese dot font that keeps the fallback a
-        # bitmap look. Listed after the primary font so it only covers missing glyphs.
+        # Terminus has no CJK glyphs; Unifont-JP is drawn on a 16px grid, so at 12pt it matches
+        # Terminess and stays sharp. Listed after the primary font so it only covers missing
+        # glyphs. The stock file is rejected so only the cell-fitted copy can match.
         fonts = {
-          packages = [ pkgs.k14 ];
+          packages = [ unifontJpCell ];
           fontconfig = {
             defaultFonts = {
-              monospace = lib.mkAfter [ "JF Dot K14" ];
-              sansSerif = lib.mkAfter [ "JF Dot K14" ];
-              serif = lib.mkAfter [ "JF Dot K14" ];
+              monospace = lib.mkAfter [ "Unifont-JP" ];
+              sansSerif = lib.mkAfter [ "Unifont-JP" ];
+              serif = lib.mkAfter [ "Unifont-JP" ];
             };
-            # The TTF only has a 14px embedded bitmap strike; any other size scales the outlines
-            # and blurs. Pin it to 14px whatever size was requested (fcft/foot honours this).
             localConf = ''
-              <match target="font">
-                <test name="family"><string>JF Dot K14</string></test>
-                <edit name="pixelsize" mode="assign"><double>14</double></edit>
-                <edit name="antialias" mode="assign"><bool>false</bool></edit>
-                <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
-              </match>
+              <selectfont>
+                <rejectfont><glob>${unifontJp}</glob></rejectfont>
+              </selectfont>
             '';
           };
         };
