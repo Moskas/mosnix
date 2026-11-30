@@ -1,5 +1,100 @@
 { inputs, ... }:
+let
+  # nix-doom-emacs-unstraightened arguments shared by the homeModule and the
+  # standalone package; the homeModule layers host styling on via the extras
+  doomArgs =
+    pkgs:
+    {
+      extraDoomDir ? [ ],
+      extraPackages ? _: [ ],
+    }:
+    let
+      # Store paths handed to the Doom config without putting the tools on PATH
+      nixPaths = pkgs.writeTextDir "nix-paths.el" ''
+        ;;; nix-paths.el -*- lexical-binding: t; -*-
+        (setq treemacs-python-executable "${pkgs.python3}/bin/python3")
+      '';
+    in
+    {
+      experimentalFetchTree = true;
+      emacs = pkgs.emacs-unstable-pgtk;
+      doomDir = pkgs.symlinkJoin {
+        name = "doom-dir";
+        paths = [
+          ./emacs/doom
+          nixPaths
+        ]
+        ++ extraDoomDir;
+      };
+      # depp.brause.cc serves an expired TLS certificate; fetch the same commit from emacsmirror
+      emacsPackageOverrides = _: esuper: {
+        nov = esuper.nov.overrideAttrs {
+          src = pkgs.fetchFromGitHub {
+            owner = "emacsmirror";
+            repo = "nov";
+            rev = "874daf5e4791a6d4f47741422c80e2736e907351";
+            hash = "sha256-Sgo1YubKxQ4KONBOa98Ls2yAjmzXmuMOW2R7Tssycb8=";
+          };
+        };
+      };
+      extraPackages =
+        epkgs:
+        [
+          epkgs.mu4e
+          epkgs.treesit-grammars.with-all-grammars
+        ]
+        ++ extraPackages epkgs;
+      # Inherited by every Emacs subprocess, vterm included
+      extraBinPackages = with pkgs; [
+        git
+        ripgrep
+        fd
+        nixd
+        nixfmt
+      ];
+    };
+in
 {
+  # Standalone build with config.el's fallback theme and font: nix run .#doom-emacs
+  perSystem =
+    { pkgs, ... }:
+    let
+      pkgs' = pkgs.extend inputs.emacs-overlay.overlay;
+      doom = inputs.nix-doom-emacs-unstraightened.lib.doomFromPackages pkgs' (
+        doomArgs pkgs' { }
+        // {
+          # Kept apart from the homeModule's ~/.local/share/nix-doom
+          doomLocalDir = "~/.local/share/nix-doom-standalone";
+          # Without a profile Doom keeps everything under doomLocalDir; a named one
+          # needs $XDG_DATA_HOME/doom/<profile>, which only the homeModule creates
+          profileName = "";
+        }
+      );
+
+      # Doom misbehaves in the GUI without its fonts; extend the default fontconfig (which
+      # still reads the system's conf.d) with config.el's font and nerd-icons' symbol font
+      fontsConf = pkgs.writeText "doom-fonts.conf" ''
+        <?xml version="1.0"?>
+        <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+        <fontconfig>
+          <include>${pkgs.fontconfig.out}/etc/fonts/fonts.conf</include>
+          <dir>${pkgs.nerd-fonts.terminess-ttf}/share/fonts</dir>
+          <dir>${pkgs.nerd-fonts.symbols-only}/share/fonts</dir>
+        </fontconfig>
+      '';
+    in
+    {
+      packages.doom-emacs = pkgs.symlinkJoin {
+        name = "doom-emacs";
+        paths = [ doom.doomEmacs ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/doom-emacs --set FONTCONFIG_FILE ${fontsConf}
+        '';
+        meta.mainProgram = "doom-emacs";
+      };
+    };
+
   flake.homeModules.emacs =
     {
       config,
@@ -8,12 +103,6 @@
       ...
     }:
     let
-      # Store paths handed to the Doom config without putting the tools on PATH
-      nixPaths = pkgs.writeTextDir "nix-paths.el" ''
-        ;;; nix-paths.el -*- lexical-binding: t; -*-
-        (setq treemacs-python-executable "${pkgs.python3}/bin/python3")
-      '';
-
       # Base16 schemes with a hand-tuned doom-themes counterpart
       doomThemes = {
         "ayu-dark" = "doom-ayu-dark";
@@ -89,43 +178,10 @@
       config = {
         programs.doom-emacs = {
           enable = true;
-          experimentalFetchTree = true;
-          emacs = pkgs.emacs-unstable-pgtk;
-          doomDir = pkgs.symlinkJoin {
-            name = "doom-dir";
-            paths = [
-              ./emacs/doom
-              nixPaths
-              nixStyle
-            ]
-            ++ lib.optional useBase16 base16Theme;
-          };
-          # depp.brause.cc serves an expired TLS certificate; fetch the same commit from emacsmirror
-          emacsPackageOverrides = _: esuper: {
-            nov = esuper.nov.overrideAttrs {
-              src = pkgs.fetchFromGitHub {
-                owner = "emacsmirror";
-                repo = "nov";
-                rev = "874daf5e4791a6d4f47741422c80e2736e907351";
-                hash = "sha256-Sgo1YubKxQ4KONBOa98Ls2yAjmzXmuMOW2R7Tssycb8=";
-              };
-            };
-          };
-          extraPackages =
-            epkgs:
-            [
-              epkgs.mu4e
-              epkgs.treesit-grammars.with-all-grammars
-            ]
-            ++ lib.optional useBase16 epkgs.base16-theme;
-          # Inherited by every Emacs subprocess, vterm included
-          extraBinPackages = with pkgs; [
-            git
-            ripgrep
-            fd
-            nixd
-            nixfmt
-          ];
+        }
+        // doomArgs pkgs {
+          extraDoomDir = [ nixStyle ] ++ lib.optional useBase16 base16Theme;
+          extraPackages = epkgs: lib.optional useBase16 epkgs.base16-theme;
         };
 
         programs.zsh.shellAliases.mg = "emacs -nw --eval '(magit)'";

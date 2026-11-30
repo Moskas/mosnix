@@ -31,6 +31,12 @@ deploy <hostname>
 # Equivalent to: nixos-rebuild switch --flake ".#<hostname>" --target-host <hostname> --ask-sudo-password
 ```
 
+**Run the Doom Emacs config standalone** (fallback theme/font from `config.el`, state in
+`~/.local/share/nix-doom-standalone`):
+```bash
+nix run .#doom-emacs
+```
+
 **Format Nix files:**
 ```bash
 nixfmt-tree .    # formatter configured via flake's perSystem
