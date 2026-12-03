@@ -179,9 +179,9 @@
     "type": "github",
     "owner": "Moskas",
     "repo": "tansu",
-    "rev": "e6a3b1b23f6c8631055275e65f05394c5f5d81a1",
-    "narHash": "sha256-T8DoITFuvB0wPjJSTKpMzPYfiSqebRiDn5mjUY+GPNA=",
-    "lastModified": 1795308863
+    "rev": "878f965612c2db13d49c204feb4e2800fa4154dd",
+    "narHash": "sha256-00Y6Re5btEibjBRHWIA/AIOrdR+X8VNFfHw3PAbuId8=",
+    "lastModified": 1796169924
   },
   "tsnsrv": {
     "type": "github",
