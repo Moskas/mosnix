@@ -14,6 +14,11 @@
           icon = "si:jellyfin";
         }
         {
+          title = "Jellystat";
+          url = "https://jellystat.taila32e5.ts.net";
+          icon = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/jellystat.webp";
+        }
+        {
           title = "Forgejo";
           url = "https://git.taila32e5.ts.net";
           icon = "si:forgejo";

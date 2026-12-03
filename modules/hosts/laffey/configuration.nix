@@ -26,6 +26,7 @@
           harmonia
           immich
           jellyfin
+          jellystat
           server
           n8n
           nvidia
