@@ -8,6 +8,9 @@
   flake.nixosConfigurations.shimakaze = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       self.nixosModules.shimakaze
+      self.nixosModules.glance
+      inputs.stylix.nixosModules.stylix
+      self.nixosModules.stylixConfig
     ];
   };
   flake.nixosModules.shimakaze =
@@ -31,7 +34,10 @@
         wslConf.network.generateResolvConf = false;
       };
 
-      home-manager.users.moskas.imports = [ self.homeModules.emacs ];
+      home-manager.users.moskas.imports = [
+        self.homeModules.emacs
+        self.homeModules.firefox
+      ];
 
       boot.loader.systemd-boot.enable = lib.mkForce false;
 
