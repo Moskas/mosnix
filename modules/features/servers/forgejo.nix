@@ -392,6 +392,10 @@
         "mangars"
         "kojin"
         "dendritic-nix"
+        "mospkgs"
+        "bunko"
+        "tansu"
+        "kakeibo"
       ];
 
       # Replaces the feature blurbs below the logo and slogan. Templates can't look up a repo by
