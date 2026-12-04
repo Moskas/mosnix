@@ -27,6 +27,7 @@
           immich
           jellyfin
           jellystat
+          linkding
           server
           n8n
           nvidia

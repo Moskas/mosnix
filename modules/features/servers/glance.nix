@@ -19,6 +19,11 @@
           icon = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/jellystat.webp";
         }
         {
+          title = "linkding";
+          url = "https://linkding.taila32e5.ts.net";
+          icon = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/linkding.webp";
+        }
+        {
           title = "Forgejo";
           url = "https://git.taila32e5.ts.net";
           icon = "si:forgejo";
