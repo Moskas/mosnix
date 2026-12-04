@@ -1,7 +1,11 @@
-{ lib, ... }:
-{
+_: {
   flake.homeModules.claude =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       # Every subdirectory of ./claude/skills is a skill; linked one by one so
       # ~/.claude/skills stays writable for skills synced from claude.ai
