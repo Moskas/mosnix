@@ -2,19 +2,13 @@
   flake.homeModules.tmux =
     { lib, pkgs, ... }:
     let
-      resurrectDir = "$HOME/.local/share/tmux/resurrect";
+      resurrectScripts = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect/scripts";
 
-      # Saved commands keep absolute nix paths, which break after a rebuild or gc.
-      # Strip them so restore resolves through PATH instead.
-      resurrectStripPaths = pkgs.writeShellScript "resurrect-strip-paths" ''
-        target=$(${lib.getExe' pkgs.coreutils "readlink"} -f "$1")
-        ${lib.getExe pkgs.gnused} -i -E \
-          -e 's#/nix/store/[^/]+/bin/##g' \
-          -e 's#/etc/profiles/per-user/[^/]+/bin/##g' \
-          -e 's#/run/current-system/sw/bin/##g' \
-          -e "s#$HOME/.nix-profile/bin/##g" \
-          "$target"
-      '';
+      # Session N in `list-sessions` order (alphabetical, same as choose-tree)
+      sessionIndexBinds = lib.concatMapStrings (n: ''
+        bind -T session ${toString n} run-shell -b \
+          'tmux switch-client -t "$(tmux list-sessions -F "#{session_name}" | sed -n ${toString n}p)"'
+      '') (lib.range 1 9);
     in
     {
       config = {
@@ -97,8 +91,9 @@
             set -g status-left-length 40
             set -g status-right-length 100
 
-            # Session pill: green, yellow while prefix is armed, blue in copy mode
-            set -g status-left '#[fg=black,bold,bg=#{?client_prefix,yellow,#{?pane_in_mode,blue,green}}] #S #[default] '
+            # Session pill: green, yellow while prefix is armed, magenta in the session/window
+            # tables, blue in copy mode
+            set -g status-left '#[fg=black,bold,bg=#{?client_prefix,yellow,#{?#{!=:#{client_key_table},root},magenta,#{?pane_in_mode,blue,green}}}] #S #[default] '
 
             set -g window-status-style fg=brightblack,bg=default
             set -g window-status-current-style fg=green,bg=default,bold
@@ -123,6 +118,53 @@
             bind -n C-S-j previous-window
             bind -n C-S-k next-window
 
+            # Session table, mirroring Doom's `SPC TAB` workspace map: prefix Tab <key>
+            bind Tab switch-client -T session
+            bind -T session Tab choose-tree -Zs
+            bind -T session . choose-tree -Zs
+            bind -T session n new-session -c '#{pane_current_path}'
+            bind -T session N command-prompt -p 'New session:' \
+              "new-session -s '%%' -c '#{pane_current_path}'"
+            bind -T session r command-prompt -I '#S' -p 'Rename session:' "rename-session -- '%%'"
+            bind -T session d confirm-before -p 'Kill session #S? (y/n)' kill-session
+            bind -T session x confirm-before -p 'Kill all other sessions? (y/n)' 'kill-session -a'
+            bind -T session ` switch-client -l
+            bind -r -T session [ switch-client -p
+            bind -r -T session ] switch-client -n
+            bind -T session s run-shell ${resurrectScripts}/save.sh
+            bind -T session l run-shell ${resurrectScripts}/restore.sh
+            ${sessionIndexBinds}
+
+            # Pane table, mirroring Doom's `SPC w` window map: prefix w <key>
+            # (replaces the default prefix w window picker; prefix s / prefix Tab Tab remain)
+            bind w switch-client -T window
+            bind -T window h select-pane -L
+            bind -T window j select-pane -D
+            bind -T window k select-pane -U
+            bind -T window l select-pane -R
+            # Focus follows the moved pane, as in Doom (-d here, select-pane after rotate)
+            bind -T window H swap-pane -d -t '{left-of}'
+            bind -T window J swap-pane -d -t '{down-of}'
+            bind -T window K swap-pane -d -t '{up-of}'
+            bind -T window L swap-pane -d -t '{right-of}'
+            bind -T window w select-pane -t :.+
+            bind -T window p last-pane
+            bind -T window v split-window -h -c '#{pane_current_path}'
+            bind -T window s split-window -v -c '#{pane_current_path}'
+            bind -T window d kill-pane
+            bind -T window c kill-pane
+            bind -T window o resize-pane -Z
+            bind -T window m resize-pane -Z
+            bind -T window = select-layout -E
+            bind -T window x swap-pane -D
+            bind -T window r rotate-window -D \; select-pane -t :.+
+            bind -T window R rotate-window -U \; select-pane -t :.-
+            bind -T window T break-pane
+            bind -r -T window < resize-pane -L 3
+            bind -r -T window > resize-pane -R 3
+            bind -r -T window - resize-pane -D 2
+            bind -r -T window + resize-pane -U 2
+
             # Continuum hooks its autosave into status-right, so it must load after it's set
             set -g @continuum-restore 'on'
             set -g @continuum-save-interval '10'
@@ -131,11 +173,10 @@
           plugins = with pkgs; [
             {
               plugin = tmuxPlugins.resurrect;
+              # Only the session/window/pane layout is restored; programs and scrollback are not
               extraConfig = ''
-                set -g @resurrect-dir '${resurrectDir}'
-                set -g @resurrect-capture-pane-contents 'on'
-                set -g @resurrect-processes '"~emacsclient" btop lf tansu rmpc'
-                set -g @resurrect-hook-post-save-layout '${resurrectStripPaths}'
+                set -g @resurrect-dir '$HOME/.local/share/tmux/resurrect'
+                set -g @resurrect-processes 'false'
               '';
             }
             {
