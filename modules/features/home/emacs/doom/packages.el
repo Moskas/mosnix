@@ -52,6 +52,7 @@
 ;;(package! elcord)
 (package! blamer)
 (package! rainbow-delimiters)
+(package! rainbow-mode)
 (package! nov)
 ;;(package! nov-xwidget
 ;;  :recipe (:host github :repo "chenyanming/nov-xwidget"))
