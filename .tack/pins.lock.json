@@ -220,9 +220,10 @@
     "type": "github",
     "owner": "Moskas",
     "repo": "tansu",
-    "rev": "878f965612c2db13d49c204feb4e2800fa4154dd",
-    "narHash": "sha256-00Y6Re5btEibjBRHWIA/AIOrdR+X8VNFfHw3PAbuId8=",
-    "lastModified": 1796169924
+    "rev": "07eb4a7cf66ddfa93cdf8384aa14b9b8aa852c28",
+    "narHash": "sha256-mzSsViRJuYvbOKp3OC2TOiHW4/VMC5A+CmHL85lCsUk=",
+    "lastModified": 1797248855,
+    "public": true
   },
   "tsnsrv": {
     "type": "github",
