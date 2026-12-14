@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "devshell": "github:numtide/devshell",
     "disko": "github:nix-community/disko",
     "emacs-overlay": "github:nix-community/emacs-overlay",
@@ -26,6 +27,14 @@
     "tsnsrv": "github:boinkor-net/tsnsrv",
     "wsl": "github:nix-community/NixOS-WSL/main",
     "yotei": "github:Moskas/yotei"
+  },
+  "bootvine": {
+    "type": "git",
+    "url": "https://codeberg.org/wvhulle/bootvine",
+    "ref": "HEAD",
+    "rev": "3966e5a51dbaf59c59fca8e46b8ca7cc64d753d4",
+    "narHash": "sha256-PNcT+lwjwciaHpb8COI8d6tGoMy4qMPp24xLiKNkdwg=",
+    "lastModified": 1797237547
   },
   "devshell": {
     "type": "github",

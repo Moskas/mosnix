@@ -31,6 +31,7 @@
 
   flake.nixosModules.graphical = {
     imports = with self.nixosModules; [
+      bootvine
       terminal
       niri
       ly

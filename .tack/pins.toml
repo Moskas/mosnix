@@ -162,3 +162,6 @@ nixpkgs = "nixpkgs"
 [inputs.yotei]
 url = "github:Moskas/yotei"
 exclude_follow = ["nixpkgs"]
+
+[inputs.bootvine]
+url = "git+https://codeberg.org/wvhulle/bootvine"
