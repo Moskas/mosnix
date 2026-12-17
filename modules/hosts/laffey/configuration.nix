@@ -31,6 +31,7 @@
           server
           n8n
           nvidia
+          redlib
           samba
           slideRenderer
           slskd

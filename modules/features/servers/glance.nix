@@ -44,6 +44,11 @@
           icon = "si:searxng";
         }
         {
+          title = "Redlib";
+          url = "https://redlib.taila32e5.ts.net";
+          icon = "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/redlib.webp";
+        }
+        {
           title = "Vaultwarden";
           url = "https://vault.taila32e5.ts.net";
           icon = "si:vaultwarden";

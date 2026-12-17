@@ -28,6 +28,7 @@
             jellystat.toURL = "http://127.0.0.1:3010";
             linkding.toURL = "http://127.0.0.1:9090";
             n8n.toURL = "http://127.0.0.1:5678";
+            redlib.toURL = "http://127.0.0.1:3080";
             searx.toURL = "http://127.0.0.1:8192";
             slskd.toURL = "http://127.0.0.1:5030";
             vault.toURL = "http://127.0.0.1:8222";

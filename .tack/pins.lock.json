@@ -19,6 +19,7 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
     "nyaa": "github:Moskas/nyaa",
+    "redlib": "github:Nachtalb/redlib",
     "shinbun": "github:Moskas/shinbun/cachix",
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:nix-community/stylix",
@@ -190,6 +191,15 @@
     "rev": "28c176e38b061f05aaef8fc0751f321792e01108",
     "narHash": "sha256-IPrBmftln979kxqUsqOHIM/CGRTWoMx4Pq1D8r7pXYc=",
     "lastModified": 1788641295
+  },
+  "redlib": {
+    "type": "github",
+    "owner": "Nachtalb",
+    "repo": "redlib",
+    "rev": "e3deb34d39408d7548c212423a2c71812824f759",
+    "narHash": "sha256-k0Bl44D0m+sXaFYTrIHDtWgLnN8KnzngUPb37Ol8SC8=",
+    "lastModified": 1796869301,
+    "public": true
   },
   "shinbun": {
     "type": "github",

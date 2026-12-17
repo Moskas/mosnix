@@ -120,6 +120,13 @@ url = "github:Moskas/nyaa"
 [inputs.nyaa.follows]
 nixpkgs = "nixpkgs"
 
+# Fork of https://github.com/redlib-org/redlib
+[inputs.redlib]
+url = "github:Nachtalb/redlib"
+
+[inputs.redlib.follows]
+nixpkgs = "nixpkgs"
+
 [inputs.shinbun]
 url = "github:Moskas/shinbun/cachix"
 exclude_follow = ["nixpkgs"]
