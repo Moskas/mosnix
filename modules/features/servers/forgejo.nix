@@ -624,7 +624,8 @@
 
           # Jobs get a private user namespace, so their root reaches the nix-daemon as an
           # unprivileged uid instead of a trusted user. Set here because the runner's
-          # --userns option only accepts "host"; podman runs nothing but jobs on this host
+          # --userns option only accepts "host". Other containers on the host that need stable
+          # uids (n8n) pass --userns=host themselves
           virtualisation.containers.containersConf.settings.containers.userns = "auto";
           users = {
             users.containers = {
