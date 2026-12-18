@@ -65,6 +65,30 @@
     # fingerprint reader: upek 147e:2016 (libfprint upekts driver)
     services.fprintd.enable = true;
 
+    # the sensor loses power in S3 and re-enumerates on resume; when the lock screen holds a
+    # verify across sleep, fprintd keeps the dead device object as the default and the reader
+    # stops responding, so restart fprintd to drop it and pick up the new device
+    systemd.services.fprintd-resume = {
+      description = "Restart fprintd to reopen the fingerprint sensor after resume";
+      after = [
+        "suspend.target"
+        "hibernate.target"
+        "hybrid-sleep.target"
+        "suspend-then-hibernate.target"
+      ];
+      wantedBy = [
+        "suspend.target"
+        "hibernate.target"
+        "hybrid-sleep.target"
+        "suspend-then-hibernate.target"
+      ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStartPre = "${pkgs.systemd}/bin/udevadm settle";
+        ExecStart = "${pkgs.systemd}/bin/systemctl restart fprintd.service";
+      };
+    };
+
     security.pam = {
       services = {
         sudo.fprintAuth = true;
